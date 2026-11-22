@@ -10,8 +10,13 @@ internal static class DataSource
 
     internal static class Config
     {
+        // SALE
         internal const int StartSaleId = 100;
         private static int nextSaleId = StartSaleId;
         internal static int NextSaleId => nextSaleId++;
+        // PRODACT
+        internal const int StartProductId = 1;
+        private static int nextProductId = StartProductId;
+        internal static int NextProductId => nextProductId++;
     }
 }
