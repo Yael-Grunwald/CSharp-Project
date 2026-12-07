@@ -9,12 +9,12 @@ public delegate T AskFunc<T>(int code = 0);
 
 internal class Program
 {
+    private static readonly IDal s_dal = new DalList();
     static void Main(string[] args)
     {
         try
         {
-            IDal dal = new DalList();
-            Initialization.Initialize(dal);
+            Initialization.Initialize(s_dal);
 
             int choice = PrintMainMenu();
 
@@ -23,15 +23,15 @@ internal class Program
                 switch (choice)
                 {
                     case 1:
-                        PrintSubMenu("Customer", dal.Customer, AskCustomer);
+                        PrintSubMenu("Customer", s_dal.Customer, AskCustomer);
                         break;
 
                     case 2:
-                        PrintSubMenu("Product", dal.Product, AskProduct);
+                        PrintSubMenu("Product", s_dal.Product, AskProduct);
                         break;
 
                     case 3:
-                        PrintSubMenu("Sale", dal.Sale, AskSale);
+                        PrintSubMenu("Sale", s_dal.Sale, AskSale);
                         break;
                 }
 
