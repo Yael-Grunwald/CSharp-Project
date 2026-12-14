@@ -1,6 +1,5 @@
-﻿
-
-namespace Dal;
+﻿namespace Dal;
+using DO;
 
 internal static class DataSource
 {

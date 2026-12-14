@@ -8,7 +8,7 @@ internal class ProductImplementation : IProduct
     public int Create(Product item)
     {
         if (DataSource.Products.Any(p => p?.Id == item.Id))
-            throw new Exception("Product already exists");
+            throw new DalAlreadyExistsException("Product already exists");
 
         DataSource.Products.Add(item);
         return item.Id;
@@ -32,7 +32,7 @@ internal class ProductImplementation : IProduct
         int index = DataSource.Products.FindIndex(p => p?.Id == item.Id);
 
         if (index == -1)
-            throw new Exception("Product does not exist");
+            throw new DalDoesNotExistException("Product does not exist");
 
         DataSource.Products[index] = item;
     }

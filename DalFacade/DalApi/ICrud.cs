@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+
 namespace DalApi
 {
     public interface ICrud<T>
@@ -7,7 +8,9 @@ namespace DalApi
 
         T? Read(int id);
 
-        List<T> ReadAll();
+        T? Read(Func<T, bool> filter);
+
+        List<T?> ReadAll(Func<T, bool>? filter = null);
 
         void Update(T item);
 
