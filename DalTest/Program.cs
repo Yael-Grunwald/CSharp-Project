@@ -2,6 +2,8 @@
 using Dal;
 using DalApi;
 using DO;
+using System.Reflection;
+using Tools;
 
 namespace DalTest;
 
@@ -33,6 +35,10 @@ internal class Program
                     case 3:
                         PrintSubMenu("Sale", s_dal.Sale, AskSale);
                         break;
+                    case 4:
+                        LogManager.CleanLog();
+                        Console.WriteLine("Log cleaned successfully");
+                        break;
                 }
 
                 choice = PrintMainMenu();
@@ -41,6 +47,12 @@ internal class Program
         catch (Exception ex)
         {
             Console.WriteLine(ex.Message);
+            var method = MethodBase.GetCurrentMethod()!;
+
+            LogManager.WriteToLog(
+                method.DeclaringType!.FullName!,
+                method.Name,
+                ex.Message);
         }
     }
 
@@ -130,6 +142,13 @@ internal class Program
         catch (Exception e)
         {
             Console.WriteLine(e.Message);
+            var method = MethodBase.GetCurrentMethod()!;
+
+            LogManager.WriteToLog(
+                method.DeclaringType!.FullName!,
+                method.Name,
+                e.Message);
+
         }
     }
 
@@ -158,6 +177,12 @@ internal class Program
         catch (Exception e)
         {
             Console.WriteLine(e.Message);
+            var method = MethodBase.GetCurrentMethod()!;
+
+            LogManager.WriteToLog(
+                method.DeclaringType!.FullName!,
+                method.Name,
+                e.Message);
         }
     }
 
@@ -175,6 +200,12 @@ internal class Program
         catch (Exception e)
         {
             Console.WriteLine(e.Message);
+            var method = MethodBase.GetCurrentMethod()!;
+
+            LogManager.WriteToLog(
+                method.DeclaringType!.FullName!,
+                method.Name,
+                e.Message);
         }
     }
 
@@ -230,7 +261,9 @@ internal class Program
         Console.WriteLine("1. Customer");
         Console.WriteLine("2. Product");
         Console.WriteLine("3. Sale");
+        Console.WriteLine("4. Clean Log");
         Console.WriteLine("0. Exit");
+
 
         int.TryParse(Console.ReadLine(), out int choice);
         return choice;
